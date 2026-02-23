@@ -1,14 +1,17 @@
-package entities;
+package com.List.To_Do.entities;
 
 import com.List.To_Do.dto.UsuarioDTO;
 import jakarta.persistence.*;
+
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 public class Usuario {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private int id;
+    private long id;
     private String nome;
     @Column(unique = true)
     private String email;
@@ -24,7 +27,7 @@ public class Usuario {
     public Usuario() {
     }
 
-    public int getId() {
+    public long getId() {
         return id;
     }
 
@@ -62,4 +65,8 @@ public class Usuario {
         this.nome = nome;
         this.email = email;
     }
+
+    @OneToMany(mappedBy = "usuario")
+    private List<Tarefa> tarefaUsuario = new ArrayList<>();
+
 }
